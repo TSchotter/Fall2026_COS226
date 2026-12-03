@@ -1,0 +1,29 @@
+def knap(items, capacity):
+    # construct no-items row
+    dp = [[0] * (capacity+1)]
+
+    for i in range(1, len(items)+1):
+        currentRow = [0]
+        currentItem = items(i-1)
+        itemCost = currentItem[0]
+        itemValue = currentItem[1]
+        for j in range(1, capacity+1):
+            # j = capacity that we're solving for
+            # i = row of the table that we're solving
+            if (itemCost <= j and ): 
+                # if itemCost is small enough and it's better
+                # than the value in the row above
+                currentRow.append(dp[i-1][j-itemCost] + itemValue)
+            else: # otherwise, copy the value above us
+                currentRow.append(dp[i-1][j])
+        dp.append(currentRow)
+
+
+
+    return dp[len(items)][capacity]
+
+def main():
+    items = [(1,15),(3,50),(4,60)]
+    print(knap(items, 5))
+
+main()
