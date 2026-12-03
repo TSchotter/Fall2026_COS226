@@ -39,6 +39,8 @@ class RBTree(BinaryTree):
 
         # THIS IS HW. Check the uncle/aunt node from here and fix the situation
         # by this point we know we have a double red node chain that needs to be fixed.
+        
+
 
     def fix_remove(self, node, parent, removedData):
         
