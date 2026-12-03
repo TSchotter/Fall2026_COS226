@@ -4,18 +4,19 @@ def knap(items, capacity):
 
     for i in range(1, len(items)+1):
         currentRow = [0]
-        currentItem = items(i-1)
+        currentItem = items[i-1]
         itemCost = currentItem[0]
         itemValue = currentItem[1]
         for j in range(1, capacity+1):
             # j = capacity that we're solving for
             # i = row of the table that we're solving
-            if (itemCost <= j and ): 
+            valueAbove = dp[i-1][j]
+            if (itemCost <= j and (valueAbove < dp[i-1][j-itemCost]+itemValue)): 
                 # if itemCost is small enough and it's better
                 # than the value in the row above
                 currentRow.append(dp[i-1][j-itemCost] + itemValue)
             else: # otherwise, copy the value above us
-                currentRow.append(dp[i-1][j])
+                currentRow.append(valueAbove)
         dp.append(currentRow)
 
 
